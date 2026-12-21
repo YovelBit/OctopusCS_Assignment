@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Provision the stack and check for "5 apples"
+        run: ./provision.sh
+
+      - name: Show container status
+        if: always()
+        run: docker compose ps -a
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
