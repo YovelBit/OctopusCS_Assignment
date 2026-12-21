@@ -1,4 +1,5 @@
 # OctopusCS_Assignment
+A small Node.js app backed by MongoDB, running as two containers: the database, pre-loaded with the exercise's sample data, and the web app, which queries it and shows the number of apples on a simple page at `localhost:3000`.
 
 ## Architecture
 
@@ -18,8 +19,6 @@ flowchart LR
 - Only the app is exposed to the host (port 3000). Mongo is internal only.
 - Mongo is seeded automatically on first start. A healthcheck makes the app wait until the data exists.
 
-
-
 ## Run
 
 Requires Docker with the Compose plugin (on Linux, `provision.sh` installs Docker if missing) and a free port 3000.
@@ -34,4 +33,8 @@ Then open http://localhost:3000, which should show "We have 5 apples". To tear d
 
 ## AI usage
 
-I used Claude (Anthropic) for explanations, troubleshooting, script review, and README writing. I built and tested the stack myself.
+I used Claude (Anthropic) throughout, it drafted much of the code (the Node app, Dockerfile, compose file, provisioning script, CI workflow and this README) with my instructions, and helped me debug when I got stuck. I ran and tested everything myself, on my machine and in a clean clone, applied and verified the fixes when things broke, and went through each component so I can explain how it works.
+
+## Bonus part
+
+added CI with git tools, on push/pull requests, it runs the provision.sh script on a untubo distro enviorment, make sure the script runs and succeedes, and tear down the container afterwards.
